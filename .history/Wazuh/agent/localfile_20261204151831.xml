@@ -1,0 +1,17 @@
+<!-- Add these blocks within the <ossec_config> section of the ossec.conf file on the agent. -->
+<!-- Change the path to the Banking_logs directory, which is where the Collector is writing data. -->
+
+<localfile>
+  <location>C:\path\to\Mini_Banking_System\Banking_logs\authentication_log.json</location>
+  <log_format>json</log_format>
+</localfile>
+
+<localfile>
+  <location>C:\path\to\Mini_Banking_System\Banking_logs\activity_log.json</location>
+  <log_format>json</log_format>
+</localfile>
+
+<localfile>
+  <location>C:\path\to\Mini_Banking_System\Banking_logs\transaction_log.json</location>
+  <log_format>json</log_format>
+</localfile>
