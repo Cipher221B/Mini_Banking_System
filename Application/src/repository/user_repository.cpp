@@ -31,7 +31,8 @@ Repository_Error::BUSSINESS_ERROR User_Repository::get_user_data_to_authenticati
             if(SQL_SUCCEEDED(res))
             {
                 int user_id, session_version, role_id;
-                char status_user[15], full_name[50];
+                char status_user[32] = {0};
+                char full_name[128] = {0};
                 vector<unsigned char> credential(32), salt(16);
                 
                 SQLLEN status_len = SQL_NTS;

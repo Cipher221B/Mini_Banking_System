@@ -65,7 +65,8 @@ void DB_Helper::get_data_string(SQLHSTMT hstmt, int col, SQLLEN& value_len, char
 
 void DB_Helper::get_data_vector(SQLHSTMT hstmt, int col, SQLLEN& value_len, vector<unsigned char>& value)
 {
-    SQLGetData(hstmt, col, SQL_C_BINARY, value.data(), value_len, &value_len); //SQLLEN ngoài là độ dài length còn là kênh signal
+    SQLLEN max_buf = static_cast<SQLLEN>(value.size());
+    SQLGetData(hstmt, col, SQL_C_BINARY, value.data(), max_buf, &value_len);
 }
 
 //ACID
